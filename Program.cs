@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using IMCConsole;
 
 static double LireNombre(string invite)
 {
@@ -24,20 +25,13 @@ static double LireNombre(string invite)
 double poids = LireNombre("Entrez votre poids : ");
 double taille = LireNombre("Entrez votre taille : ");
 
-double imc = poids / (taille * taille);
+var calc = new IMC(poids, taille);
+calc.Calculer();
 
-string categorie = imc switch
-{
-    < 18.5 => "Maigreur",
-    < 25.0 => "Normal",
-    < 30.0 => "Surpoids",
-    < 40.0 => "Obésité modérée",
-    _ => "Obésité severe"
-};
 Console.WriteLine("(IMC = poids (kg) / (taille (m))^2)");
 Console.WriteLine();
-Console.WriteLine($"IMC: {imc:F2}");
-Console.WriteLine($"Catégorie: {categorie}");
+Console.WriteLine($"IMC: {calc.Imc:F2}");
+Console.WriteLine($"Catégorie: {calc.ObtenirCategorie()}");
 
 Console.WriteLine();
 Console.WriteLine("Appuyez sur Entrée pour quitter...");
